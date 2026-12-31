@@ -1,0 +1,173 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>1 год вместе ❤️</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background: #ffe0ed;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  color: #e75480;
+  padding: 20px;
+  margin: 0;
+}
+
+h1 {
+  margin-top: 40px;
+  font-size: 32px;
+}
+
+#heart {
+  font-size: 110px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+#heart:active {
+  transform: scale(1.3);
+}
+
+#count {
+  font-size: 25px;
+  font-weight: bold;
+}
+
+#gallery {
+  display: none;
+  margin-top: 30px;
+  animation: appear 1s;
+}
+
+#gallery img {
+  width: 140px;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 20px;
+  margin: 8px;
+  box-shadow: 0 4px 12px #e9a1bd;
+}
+
+#musicButton {
+  background: #ff8fba;
+  color: white;
+  border: none;
+  padding: 12px 22px;
+  border-radius: 25px;
+  font-size: 16px;
+  cursor: pointer;
+  margin-top: 20px;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<h1>1 год вместе ❤️</h1>
+
+<p id="message">
+Нажми на сердечко 15 раз 💗
+</p>
+
+<button id="heart">❤️</button>
+
+<p id="count">0 / 15</p>
+
+<button id="musicButton">
+🎵 Включить нашу песню
+</button>
+
+<audio id="myMusic" loop>
+  <source src="music/my-song.mp3" type="audio/mpeg">
+</audio>
+
+<div id="gallery">
+
+  <h1>УРААА! 💗</h1>
+
+  <h2>Это всё для тебя ❤️</h2>
+
+  <img src="images/photo1.jpg" alt="Фото 1">
+  <img src="images/photo2.jpg" alt="Фото 2">
+  <img src="images/photo3.jpg" alt="Фото 3">
+  <img src="images/photo4.jpg" alt="Фото 4">
+  <img src="images/photo5.jpg" alt="Фото 5">
+  <img src="images/photo6.jpg" alt="Фото 6">
+
+  <h2>Я тебя очень ценю! 💕</h2>
+
+</div>
+
+<script>
+
+let clicks = 0;
+
+const heart = document.getElementById("heart");
+const count = document.getElementById("count");
+const message = document.getElementById("message");
+const gallery = document.getElementById("gallery");
+const music = document.getElementById("myMusic");
+const musicButton = document.getElementById("musicButton");
+
+// Музыка
+musicButton.addEventListener("click", function() {
+  music.play().then(() => {
+    musicButton.textContent = "🎵 Наша песня играет";
+  }).catch(() => {
+    musicButton.textContent = "Нажми ещё раз 🎵";
+  });
+});
+
+// Сердечко
+heart.addEventListener("click", function() {
+
+  if (clicks >= 15) return;
+
+  clicks++;
+
+  count.textContent = clicks + " / 15";
+
+  heart.style.transform = "scale(1.3)";
+
+  setTimeout(() => {
+    heart.style.transform = "scale(1)";
+  }, 150);
+
+  if (clicks === 15) {
+
+    message.textContent = "Ты открыла мой сюрприз! 💗";
+
+    heart.style.display = "none";
+    count.style.display = "none";
+
+    gallery.style.display = "block";
+
+  }
+
+});
+
+</script>
+
+</body>
+</html>
